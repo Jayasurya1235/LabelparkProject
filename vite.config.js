@@ -4,5 +4,6 @@ import react from "@vitejs/plugin-react";
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: "/Labelpark/", // 👈 use your repo name here
+  // Use Vercel's root when building on Vercel; otherwise default to the GitHub Pages repo path
+  base: process.env.VERCEL ? "/" : "/Labelpark/",
 });

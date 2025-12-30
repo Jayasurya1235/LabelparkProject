@@ -5,7 +5,7 @@ export default function LabelCard() {
   const [labels, setLabels] = useState([]);
 
   useEffect(() => {
-    fetch("/Labelpark/Label.json") 
+    fetch(import.meta.env.BASE_URL + "Label.json")
       .then((response) => response.json())
       .then((data) => setLabels(data));
   }, []);
@@ -14,7 +14,10 @@ export default function LabelCard() {
     <div className="movies-grid">
       {labels.map((label) => (
         <div className="movie-card" key={label.id}>
-          <img src={`/Labelpark/images/${label.image}`} alt={label.title} />
+          <img
+            src={`${import.meta.env.BASE_URL}images/${label.image}`}
+            alt={label.title}
+          />
           <div className="movie-card-info">
             <h3 className="movie-card-title">{label.title}</h3>
             <p className="label-card-description">{label.description}</p>
